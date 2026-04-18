@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civora — Assistente Pessoal de IA</title>
+<meta name="description" content="Controle financeiro, pesquisa, agenda e muito mais. Direto no Telegram.">
+<meta property="og:title" content="Civora — Assistente Pessoal de IA">
+<meta property="og:description" content="Controle financeiro, pesquisa, agenda e muito mais. Direto no Telegram.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root { --purple:#7c3aed; --purple-light:#a78bfa; --green:#4ade80; --bg:#09090b; --surface:#111113; --border:#222; --text:#e4e4e7; --muted:#71717a; }
+  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--purple-light); }
+  .container { max-width:1100px; margin:0 auto; padding:0 1.5rem; }
+  nav { padding:1rem 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+  .logo { font-weight:700; font-size:1.25rem; color:var(--purple-light); }
+  .badge { display:inline-flex; gap:.35rem; align-items:center; font-size:.75rem; padding:.2rem .65rem; border-radius:99px; background:#1a2e1a; color:var(--green); }
+  .hero { text-align:center; padding:5rem 1rem 4rem; }
+  .hero h1 { font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800; letter-spacing:-.03em; line-height:1.1; background:linear-gradient(135deg,#fff 0%,var(--purple-light) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--muted); font-size:1.125rem; max-width:540px; margin:1rem auto 2rem; }
+  .ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:var(--purple); color:#fff; padding:.75rem 1.75rem; border-radius:8px; text-decoration:none; font-weight:600; }
+  .btn-secondary { background:var(--surface); color:var(--text); padding:.75rem 1.75rem; border-radius:8px; text-decoration:none; border:1px solid var(--border); }
+  .stats-bar { display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; padding:2rem 0; color:var(--muted); font-size:.9rem; }
+  .stats-bar strong { color:var(--text); }
+  .features { padding:4rem 0; }
+  .features h2 { text-align:center; font-size:1.75rem; margin-bottom:2.5rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
+  .feature-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
+  .feature-icon { font-size:1.75rem; margin-bottom:.75rem; }
+  .feature-card h3 { font-size:1rem; margin-bottom:.5rem; }
+  .feature-card p { color:var(--muted); font-size:.875rem; }
+  .faq { padding:4rem 0; }
+  .faq h2 { text-align:center; font-size:1.75rem; margin-bottom:2rem; }
+  details { border-bottom:1px solid var(--border); padding:1rem 0; }
+  summary { cursor:pointer; font-weight:500; list-style:none; display:flex; justify-content:space-between; }
+  summary::after { content:'+'; color:var(--muted); }
+  details[open] summary::after { content:'−'; }
+  details p { margin-top:.75rem; color:var(--muted); }
+  .waitlist { padding:4rem 0; text-align:center; }
+  .waitlist h2 { font-size:1.75rem; margin-bottom:1rem; }
+  .waitlist p { color:var(--muted); margin-bottom:2rem; }
+  .waitlist-form { display:flex; flex-direction:column; gap:.75rem; max-width:400px; margin:0 auto; }
+  .waitlist-form input { padding:.75rem 1rem; background:var(--surface); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:1rem; }
+  .waitlist-form button { padding:.75rem; background:var(--purple); color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; }
+  #wl-success { display:none; color:var(--green); margin-top:1rem; }
+  footer { padding:2rem 0; text-align:center; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo">Civora</div>
+    <span class="badge" id="status">⏳ Verificando...</span>
+  </nav>
+
+  <section class="hero">
+    <h1>Seu assistente<br>pessoal de IA</h1>
+    <p>Controle financeiro, pesquisa, agenda, memória e muito mais — direto no Telegram, com inteligência de verdade.</p>
+    <div class="ctas">
+      <a href="#waitlist" class="btn-primary">Solicitar acesso</a>
+      <a href="https://t.me/civora_bot" target="_blank" class="btn-secondary">Já tenho convite</a>
+    </div>
+    <div class="stats-bar">
+      <span><strong id="s-users">0</strong> usuários</span>
+      <span><strong id="s-tools">0</strong> ferramentas</span>
+      <span><strong id="s-tx">0</strong> transações registradas</span>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>O que a Civora faz</h2>
+    <div class="grid">
+      <div class="feature-card"><div class="feature-icon">💰</div><h3>Finanças pessoais</h3><p>Registre gastos, veja resumos mensais, controle orçamentos, metas e contas a pagar.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔍</div><h3>Pesquisa inteligente</h3><p>Busca na web, análise de documentos, resumos de PDFs e inteligência de mercado.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎤</div><h3>Voz natural</h3><p>Mande áudios e receba respostas em voz. Suporta transcrição e síntese de fala.</p></div>
+      <div class="feature-card"><div class="feature-icon">📅</div><h3>Agenda &amp; lembretes</h3><p>Integração com Google Calendar, lembretes customizados e briefing diário às 8h.</p></div>
+      <div class="feature-card"><div class="feature-icon">🧠</div><h3>Memória persistente</h3><p>Lembra de suas preferências, contexto e histórico entre conversas.</p></div>
+      <div class="feature-card"><div class="feature-icon">⚡</div><h3>Multi-provider</h3><p>SmartRouter usa Groq, Gemini e Claude para máxima velocidade com custo mínimo.</p></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>O que é a Civora?</summary><p>A Civora é um assistente pessoal de IA que funciona no Telegram. Diferente de chatbots genéricos, ela tem memória, ferramentas reais e acesso a múltiplos sistemas para executar tarefas do início ao fim.</p></details>
+    <details><summary>Meus dados são seguros?</summary><p>Sim. Seus dados ficam em banco de dados isolado. Cada usuário tem acesso apenas aos próprios dados. Nenhuma informação é compartilhada com terceiros.</p></details>
+    <details><summary>Funciona só no Telegram?</summary><p>Por enquanto sim. WhatsApp está no roadmap para uma versão futura.</p></details>
+    <details><summary>Quanto custa para usar?</summary><p>O acesso é por convite. Durante o período beta, é gratuito para usuários aprovados.</p></details>
+    <details><summary>O que a Civora faz que outros bots não fazem?</summary><p>Memória real entre conversas, módulo financeiro completo com SQLite, briefing diário personalizado, execução de tarefas em background, pesquisa real na web com Exa e integração com Gmail, Google Drive e Calendar.</p></details>
+    <details><summary>Como faço para entrar?</summary><p>Preencha o formulário abaixo para entrar na lista de espera. Se tiver um código de convite, clique em "Já tenho convite" acima.</p></details>
+  </section>
+
+  <section class="waitlist" id="waitlist">
+    <h2>Lista de espera</h2>
+    <p>Acesso por convite. Entre na fila e você será notificado quando sua vaga abrir.</p>
+    <form class="waitlist-form" id="wl-form">
+      <input type="text" id="wl-name" placeholder="Seu nome" required>
+      <input type="text" id="wl-telegram" placeholder="Seu @Telegram ou telefone" required>
+      <button type="submit">Entrar na lista</button>
+    </form>
+    <p id="wl-success">✅ Solicitação enviada! Você será notificado em breve.</p>
+  </section>
+
+  <footer>
+    Powered by <a href="https://anthropic.com" target="_blank">Claude</a> · <a href="https://groq.com" target="_blank">Groq</a> · <a href="https://deepmind.google/technologies/gemini/" target="_blank">Gemini</a>
+  </footer>
+</div>
+
+<script>
+fetch('https://civora-app-141100544854.us-central1.run.app/health').then(r=>r.json()).then(d=>{
+  const b = document.getElementById('status');
+  b.textContent = '🟢 Online';
+  b.style.background = '#1a2e1a';
+  b.style.color = '#4ade80';
+}).catch(()=>{
+  const b = document.getElementById('status');
+  b.textContent = '🔴 Offline';
+  b.style.background = '#3a1a1a';
+  b.style.color = '#f87171';
+});
+
+fetch('https://civora-app-141100544854.us-central1.run.app/api/public/stats').then(r=>r.json()).then(d=>{
+  if(d.users) document.getElementById('s-users').textContent = d.users;
+  if(d.tools) document.getElementById('s-tools').textContent = d.tools;
+  if(d.transactions) document.getElementById('s-tx').textContent = d.transactions;
+}).catch(()=>{});
+
+document.getElementById('wl-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('wl-name').value;
+  const telegram = document.getElementById('wl-telegram').value;
+  try {
+    await fetch('https://civora-app-141100544854.us-central1.run.app/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, telegram })
+    });
+    document.getElementById('wl-form').style.display = 'none';
+    document.getElementById('wl-success').style.display = 'block';
+  } catch {
+    alert('Erro ao enviar. Tente novamente.');
+  }
+});
+</script>
+</body></html>
